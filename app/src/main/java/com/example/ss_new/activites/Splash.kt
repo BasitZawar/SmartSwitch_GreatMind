@@ -34,7 +34,7 @@ import kotlinx.coroutines.*
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicBoolean
 
-private const val COUNTER_TIME = 12000L
+private const val COUNTER_TIME = 4000L
 
 class Splash : AppCompatActivity() {
     lateinit var binding: ActivitySplashBinding
@@ -90,7 +90,7 @@ class Splash : AppCompatActivity() {
         }
         binding.versionName.text = getVersion()
         binding.privacyPolicy.setOnClickListener {
-            val url = "https://sites.google.com/view/privacypolicysmartswitchapp/home"
+            val url = "https://sites.google.com/view/switch-phone-data-transfer/home"
             val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
             if (intent.resolveActivityInfo(packageManager, 0) != null) {
                 startActivity(intent)
@@ -118,16 +118,19 @@ class Splash : AppCompatActivity() {
 
             override fun onFinish() {
                 secondsRemaining = 0
-                (application as? MainApp)?.showAdIfAvailable(
-                    this@Splash,
-                    object : MainApp.OnShowAdCompleteListener {
-                        override fun onShowAdComplete() {
-                            binding.progress.visibility = View.GONE
-                            binding.btnGetStarted.visibility = View.VISIBLE
+                binding.btnGetStarted.visibility = View.VISIBLE
+                binding.progress.visibility = View.GONE
 
-                        }
-                    }
-                )
+//                (application as? MainApp)?.showAdIfAvailable(
+//                    this@Splash,
+//                    object : MainApp.OnShowAdCompleteListener {
+//                        override fun onShowAdComplete() {
+//                            binding.progress.visibility = View.GONE
+//                            binding.btnGetStarted.visibility = View.VISIBLE
+//
+//                        }
+//                    }
+//                )
             }
         }
         countDownTimer.start()
@@ -144,9 +147,9 @@ class Splash : AppCompatActivity() {
 
             if (googleMobileAdsConsentManager.canRequestAds) {
                 if (googleMobileAdsConsentManager.isConsentAvailable) {
-                    europeanAreas()
+//                    europeanAreas()
                 } else {
-                    otherAreas()
+//                    otherAreas()
                 }
             }
 
@@ -169,10 +172,10 @@ class Splash : AppCompatActivity() {
             if (googleMobileAdsConsentManager.isConsentAvailable) {
 
                 Log.e("TESTTAG", "if part")
-                europeanAreas()
+//                europeanAreas()
             } else {
                 Log.e("TESTTAG", "else part")
-                otherAreas()
+//                otherAreas()
             }
         }
 
@@ -297,7 +300,6 @@ class Splash : AppCompatActivity() {
                 android.Manifest.permission.READ_CONTACTS,
             )
             .check()
-
     }
 
     private fun requestPermissionsForBelow() {

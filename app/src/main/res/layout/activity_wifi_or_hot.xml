@@ -189,6 +189,7 @@
         android:layout_height="@dimen/_195sdp"
         android:background="#90E1E1E1"
         android:gravity="center"
+        android:visibility="gone"
         android:layout_marginBottom="@dimen/_15sdp"
         android:orientation="horizontal"
         app:layout_constraintBottom_toBottomOf="parent"

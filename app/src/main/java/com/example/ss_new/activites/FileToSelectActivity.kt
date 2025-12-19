@@ -15,9 +15,7 @@ import com.example.ss_new.R
 import com.example.ss_new.activites.sending_receiving.ActivityWifiConnection
 import com.example.ss_new.adapters.FilinlingPagerAdapter
 import com.example.ss_new.databinding.ActivityFileSelectionBinding
-import com.example.ss_new.activites.sending_receiving.WifiOrHotSpotSelectionActivity
 import com.example.ss_new.adapters.recycler_adapter.SelectedFilesRecyclerAdapter
-import com.example.ss_new.ads.BannerAdManager
 import com.example.ss_new.ads.InterstitialHelper
 import com.example.ss_new.app_utils.AllFilesUtils
 import com.example.ss_new.app_utils.FileSelectionListener
@@ -52,9 +50,9 @@ class FileToSelectActivity : AppCompatActivity() {
         binding = ActivityFileSelectionBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        if (!AllFilesUtils.isSubscribed(this)) {
+       /* if (!AllFilesUtils.isSubscribed(this)) {
             BannerAdManager().loadAdmobBanner(this, binding.adView)
-        }
+        }*/
 
         val showContent = intent.getStringExtra(contentKey)
 

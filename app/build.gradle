@@ -6,18 +6,17 @@ plugins {
 
 }
 apply plugin: 'kotlin-kapt'
-
 android {
     namespace 'com.example.ss_new'
-    compileSdk 34
+    compileSdk 36
 
     defaultConfig {
         applicationId "com.smartswitch.datatransfer.ta.phonetransfer.smartshare"
         minSdk 24
-        targetSdk 34
-        versionCode 13
-        versionName "1.13"
-        project.archivesBaseName = "SS_New"+versionName
+        targetSdk 36
+        versionCode 16
+        versionName "1.16"
+        project.archivesBaseName = "Smart_data_transfer_v_" + versionName
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -58,40 +57,40 @@ dependencies {
     implementation 'com.jakewharton.timber:timber:5.0.1'
 
     //glide
-    implementation 'com.github.bumptech.glide:glide:4.16.0'
+    implementation 'com.github.bumptech.glide:glide:5.0.5'
 
     //ripple
     implementation 'com.skyfishjy.ripplebackground:library:1.0.1'
 
     //room
-    implementation "androidx.room:room-ktx:2.6.1"
-    implementation "androidx.room:room-runtime:2.6.1"
-    kapt "androidx.room:room-compiler:2.6.1"
+    implementation "androidx.room:room-ktx:2.8.4"
+    implementation "androidx.room:room-runtime:2.8.4"
+    kapt "androidx.room:room-compiler:2.8.4"
 
 
     //firebase
-    implementation platform('com.google.firebase:firebase-bom:33.7.0')
-    implementation("com.google.firebase:firebase-analytics-ktx")
-    implementation("com.google.firebase:firebase-crashlytics-ktx")
+    implementation platform('com.google.firebase:firebase-bom:34.7.0')
+    implementation 'com.google.firebase:firebase-analytics'
+    implementation 'com.google.firebase:firebase-crashlytics'
 
     //gson
-    implementation 'com.google.code.gson:gson:2.10.1'
+    implementation 'com.google.code.gson:gson:2.13.2'
 
     implementation 'me.dm7.barcodescanner:zxing:1.9.8'
 
     //ads
-    implementation 'com.google.android.gms:play-services-ads:22.6.0'
+    implementation 'com.google.android.gms:play-services-ads:24.9.0'
 
-    implementation 'io.github.ParkSangGwon:tedpermission-normal:3.3.0'
+    implementation 'io.github.ParkSangGwon:tedpermission-normal:3.4.2'
 
 //    implementation("com.android.billingclient:billing:6.1.0")
     implementation("com.android.billingclient:billing-ktx:7.1.1")
-    implementation "androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.7"
-    implementation("androidx.datastore:datastore-preferences:1.1.1")
-    implementation("androidx.datastore:datastore:1.1.1")
+    implementation "androidx.lifecycle:lifecycle-viewmodel-ktx:2.10.0"
+    implementation("androidx.datastore:datastore-preferences:1.2.0")
+    implementation("androidx.datastore:datastore:1.2.0")
     implementation 'com.github.Redman1037:Android-Permissions:3.8'
 
-    implementation "androidx.lifecycle:lifecycle-runtime-ktx:2.8.7"
-    implementation "androidx.lifecycle:lifecycle-livedata-ktx:2.8.7"
-    implementation 'com.google.android.ump:user-messaging-platform:3.1.0'
+    implementation "androidx.lifecycle:lifecycle-runtime-ktx:2.10.0"
+    implementation "androidx.lifecycle:lifecycle-livedata-ktx:2.10.0"
+    implementation 'com.google.android.ump:user-messaging-platform:4.0.0'
 }

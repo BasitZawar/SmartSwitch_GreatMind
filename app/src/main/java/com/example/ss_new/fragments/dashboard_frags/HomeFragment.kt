@@ -18,10 +18,10 @@ import com.example.ss_new.adapters.recycler_adapter.RecentFilesDataRecAdapter
 import com.example.ss_new.databinding.FragmentHomeBinding
 import com.example.ss_new.app_utils.AllFilesUtils
 import com.example.ss_new.activites.LanguagesActivity
+import com.example.ss_new.activites.SettingsActivity
 import com.example.ss_new.activites.Splash
 import com.example.ss_new.activites.SubscriptionActivity
 import com.example.ss_new.activites.sending_receiving.ActivityWifiConnection
-import com.example.ss_new.ads.BannerAdManager
 import com.example.ss_new.ads.InterstitialHelper
 import com.example.ss_new.app_utils.FileSelectionListener
 import kotlinx.coroutines.CoroutineScope
@@ -42,9 +42,9 @@ class HomeFragment : Fragment(), FileSelectionListener {
         setUsedStorage()
 
 
-        if (!AllFilesUtils.isSubscribed(requireActivity())) {
+       /* if (!AllFilesUtils.isSubscribed(requireActivity())) {
             BannerAdManager().loadAdmobBanner(requireActivity(), binding.adView)
-        }
+        }*/
 
         adapter = RecentFilesDataRecAdapter(
             arrayListOf(),
@@ -137,6 +137,9 @@ class HomeFragment : Fragment(), FileSelectionListener {
         binding.btnLang.setOnClickListener {
             startActivity(Intent(requireActivity(), LanguagesActivity::class.java))
         }
+        binding.btnSetting.setOnClickListener {
+            startActivity(Intent(requireActivity(), SettingsActivity::class.java))
+        }
         binding.btnPro.setOnClickListener {
             startActivity(
                 Intent(requireActivity(), SubscriptionActivity::class.java).putExtra(
@@ -162,7 +165,10 @@ class HomeFragment : Fragment(), FileSelectionListener {
                     override fun onAdDismiss() {
                         if (AllFilesUtils.isWiFiConnected(requireContext())) {
                             startActivity(
-                                Intent(requireContext(), ActivityWifiConnection::class.java).putExtra(
+                                Intent(
+                                    requireContext(),
+                                    ActivityWifiConnection::class.java
+                                ).putExtra(
                                     "user",
                                     "receiver"
                                 )

@@ -76,6 +76,7 @@
         android:layout_height="@dimen/_195sdp"
         android:gravity="center"
         android:background="#90E1E1E1"
+        android:visibility="gone"
         android:orientation="horizontal"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"

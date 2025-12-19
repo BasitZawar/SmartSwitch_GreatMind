@@ -23,9 +23,11 @@ object InterstitialHelper {
     private var timer: CountDownTimer? = null
     var isInterSplashLowCpmFailed = false
     var adCount = 0
-    private val AD_UNIT_ID =
-        if (BuildConfig.DEBUG) "ca-app-pub-3940256099942544/1033173712" else "ca-app-pub-8472119687456393/9967705574"
 
+    //    private val AD_UNIT_ID =
+//        if (BuildConfig.DEBUG) "ca-app-pub-3940256099942544/1033173712" else "ca-app-pub-8472119687456393/9967705574"
+    private val AD_UNIT_ID =
+        if (BuildConfig.DEBUG) "" else ""
 
     fun showSplashInterstitial(activity: Activity, listener: InterstitialListener) {
         LoadingDialog.showLoadingDialog(activity)
@@ -77,7 +79,8 @@ object InterstitialHelper {
         if (adCount >= 6) return
         if (mInterstitialAdSplash == null) {
             isAdLoading = true
-            InterstitialAd.load(activity,
+            InterstitialAd.load(
+                activity,
                 AD_UNIT_ID,
                 AdRequest.Builder().build(),
                 object : InterstitialAdLoadCallback() {

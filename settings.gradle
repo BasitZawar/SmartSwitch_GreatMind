@@ -3,7 +3,6 @@ pluginManagement {
         google()
         mavenCentral()
         gradlePluginPortal()
-        jcenter()
         maven { url 'https://jitpack.io' }
 
     }
@@ -13,10 +12,9 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
-        jcenter()
         maven { url 'https://jitpack.io' }
 
     }
 }
-rootProject.name = "SS_New"
+rootProject.name = "SmartSwitch_Elite"
 include ':app'

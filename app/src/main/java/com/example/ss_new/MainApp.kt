@@ -28,7 +28,7 @@ import java.util.*
 
 
 class MainApp : Application(), Application.ActivityLifecycleCallbacks, LifecycleObserver {
-    private val AD_UNIT_ID = if (BuildConfig.DEBUG) "ca-app-pub-3940256099942544/9257395921" else "ca-app-pub-8472119687456393/3232596594"
+    private val AD_UNIT_ID = if (BuildConfig.DEBUG) "" else ""
 
     private lateinit var appOpenAdManager: AppOpenAdManager
     private var currentActivity: Activity? = null
@@ -134,7 +134,6 @@ class MainApp : Application(), Application.ActivityLifecycleCallbacks, Lifecycle
                 context,
                 AD_UNIT_ID,
                 request,
-                AppOpenAd.APP_OPEN_AD_ORIENTATION_PORTRAIT,
                 object : AppOpenAd.AppOpenAdLoadCallback() {
                     override fun onAdLoaded(ad: AppOpenAd) {
                         appOpenAd = ad

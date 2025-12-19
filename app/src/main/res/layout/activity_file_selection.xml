@@ -3,8 +3,8 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:background="@drawable/bg2"
     android:layout_height="match_parent"
+    android:background="@drawable/bg2"
     tools:context=".activites.FileToSelectActivity">
 
     <LinearLayout
@@ -15,6 +15,7 @@
         android:background="#80E1E1E1"
         android:gravity="center"
         android:orientation="horizontal"
+        android:visibility="gone"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
@@ -25,7 +26,6 @@
         android:layout_width="match_parent"
         android:layout_height="@dimen/_60sdp"
         app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="@dimen/_10sdp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/adView">
 
@@ -66,27 +66,26 @@
         android:id="@+id/horizontalScrollView"
         android:layout_width="match_parent"
         android:layout_height="@dimen/_50sdp"
+        android:scrollbars="none"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        android:scrollbars="none"
         app:layout_constraintTop_toBottomOf="@+id/topLayout">
 
         <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="match_parent"
-            android:paddingHorizontal="@dimen/_10sdp"
             android:gravity="center_vertical"
-            android:orientation="horizontal">
+            android:orientation="horizontal"
+            android:paddingHorizontal="@dimen/_10sdp">
 
             <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/btnImages"
                 android:layout_width="wrap_content"
                 android:layout_height="@dimen/_35sdp"
-                android:id="@+id/btnImages"
-                android:paddingHorizontal="@dimen/_10sdp"
                 android:layout_marginStart="@dimen/_10sdp"
                 android:background="@drawable/shape_circle"
                 android:elevation="@dimen/_3sdp"
-                >
+                android:paddingHorizontal="@dimen/_10sdp">
 
                 <ImageView
                     android:id="@+id/imageView5"
@@ -98,13 +97,13 @@
                     app:layout_constraintTop_toTopOf="parent" />
 
                 <TextView
+                    android:id="@+id/tvImg"
                     android:layout_width="wrap_content"
                     android:layout_height="match_parent"
                     android:fontFamily="@font/poppins_semibold"
                     android:gravity="center_vertical"
                     android:paddingHorizontal="@dimen/_10sdp"
                     android:text="@string/images"
-                    android:id="@+id/tvImg"
                     android:textColor="@color/btnTextColor"
                     android:textSize="16sp"
                     app:layout_constraintBottom_toBottomOf="parent"
@@ -115,14 +114,13 @@
             </androidx.constraintlayout.widget.ConstraintLayout>
 
             <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/btnMusic"
                 android:layout_width="wrap_content"
                 android:layout_height="@dimen/_35sdp"
-                android:paddingHorizontal="@dimen/_10sdp"
                 android:layout_marginStart="@dimen/_10sdp"
-                android:id="@+id/btnMusic"
                 android:background="@drawable/shape_circle"
                 android:elevation="@dimen/_5sdp"
-                >
+                android:paddingHorizontal="@dimen/_10sdp">
 
                 <ImageView
                     android:id="@+id/imageView6"
@@ -135,12 +133,12 @@
                     app:tint="@color/tab_un" />
 
                 <TextView
+                    android:id="@+id/tvMus"
                     android:layout_width="wrap_content"
                     android:layout_height="match_parent"
                     android:fontFamily="@font/poppins_semibold"
                     android:gravity="center_vertical"
                     android:paddingHorizontal="@dimen/_10sdp"
-                    android:id="@+id/tvMus"
                     android:text="@string/music"
                     android:textColor="@color/btnTextColor"
                     android:textSize="16sp"
@@ -152,33 +150,32 @@
             </androidx.constraintlayout.widget.ConstraintLayout>
 
             <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/btnVideos"
                 android:layout_width="wrap_content"
                 android:layout_height="@dimen/_35sdp"
-                android:paddingHorizontal="@dimen/_10sdp"
                 android:layout_marginStart="@dimen/_10sdp"
-                android:id="@+id/btnVideos"
                 android:background="@drawable/shape_circle"
                 android:elevation="@dimen/_5sdp"
-                >
+                android:paddingHorizontal="@dimen/_10sdp">
 
                 <ImageView
                     android:id="@+id/imageView7"
                     android:layout_width="wrap_content"
                     android:layout_height="match_parent"
-                    android:src="@drawable/icon_videos"
                     android:paddingStart="@dimen/_10sdp"
+                    android:src="@drawable/icon_videos"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
 
                 <TextView
+                    android:id="@+id/tvVid"
                     android:layout_width="wrap_content"
                     android:layout_height="match_parent"
                     android:fontFamily="@font/poppins_semibold"
                     android:gravity="center_vertical"
                     android:paddingHorizontal="@dimen/_10sdp"
                     android:text="@string/videos"
-                    android:id="@+id/tvVid"
                     android:textColor="@color/btnTextColor"
                     android:textSize="16sp"
                     app:layout_constraintBottom_toBottomOf="parent"
@@ -189,26 +186,26 @@
             </androidx.constraintlayout.widget.ConstraintLayout>
 
             <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/btnDocs"
                 android:layout_width="wrap_content"
                 android:layout_height="@dimen/_35sdp"
-                android:paddingHorizontal="@dimen/_10sdp"
                 android:layout_marginStart="@dimen/_10sdp"
-                android:id="@+id/btnDocs"
                 android:background="@drawable/shape_circle"
                 android:elevation="@dimen/_5sdp"
-                >
+                android:paddingHorizontal="@dimen/_10sdp">
 
                 <ImageView
                     android:id="@+id/imageView8"
                     android:layout_width="wrap_content"
                     android:layout_height="match_parent"
-                    android:src="@drawable/icon_docs"
                     android:paddingStart="@dimen/_10sdp"
+                    android:src="@drawable/icon_docs"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
 
                 <TextView
+                    android:id="@+id/tvDoc"
                     android:layout_width="wrap_content"
                     android:layout_height="match_parent"
                     android:fontFamily="@font/poppins_semibold"
@@ -217,7 +214,6 @@
                     android:text="@string/documents"
                     android:textColor="@color/btnTextColor"
                     android:textSize="16sp"
-                    android:id="@+id/tvDoc"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintStart_toEndOf="@+id/imageView8"
                     app:layout_constraintTop_toTopOf="parent" />
@@ -226,26 +222,26 @@
             </androidx.constraintlayout.widget.ConstraintLayout>
 
             <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/btnDownload"
                 android:layout_width="wrap_content"
                 android:layout_height="@dimen/_35sdp"
-                android:paddingHorizontal="@dimen/_10sdp"
                 android:layout_marginStart="@dimen/_10sdp"
-                android:id="@+id/btnDownload"
                 android:background="@drawable/shape_circle"
                 android:elevation="@dimen/_5sdp"
-                >
+                android:paddingHorizontal="@dimen/_10sdp">
 
                 <ImageView
                     android:id="@+id/imageView9"
                     android:layout_width="wrap_content"
                     android:layout_height="match_parent"
-                    android:src="@drawable/icon_download"
                     android:paddingStart="@dimen/_10sdp"
+                    android:src="@drawable/icon_download"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
 
                 <TextView
+                    android:id="@+id/tvDwn"
                     android:layout_width="wrap_content"
                     android:layout_height="match_parent"
                     android:fontFamily="@font/poppins_semibold"
@@ -254,7 +250,6 @@
                     android:text="@string/downloads"
                     android:textColor="@color/btnTextColor"
                     android:textSize="16sp"
-                    android:id="@+id/tvDwn"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintStart_toEndOf="@+id/imageView9"
                     app:layout_constraintTop_toTopOf="parent" />
@@ -263,26 +258,26 @@
             </androidx.constraintlayout.widget.ConstraintLayout>
 
             <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/btnApps"
                 android:layout_width="wrap_content"
                 android:layout_height="@dimen/_35sdp"
-                android:paddingHorizontal="@dimen/_10sdp"
                 android:layout_marginStart="@dimen/_10sdp"
-                android:id="@+id/btnApps"
                 android:background="@drawable/shape_circle"
                 android:elevation="@dimen/_5sdp"
-                >
+                android:paddingHorizontal="@dimen/_10sdp">
 
                 <ImageView
                     android:id="@+id/imageView10"
                     android:layout_width="wrap_content"
                     android:layout_height="match_parent"
-                    android:src="@drawable/icon_app"
                     android:paddingStart="@dimen/_10sdp"
+                    android:src="@drawable/icon_app"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
 
                 <TextView
+                    android:id="@+id/tvApp"
                     android:layout_width="wrap_content"
                     android:layout_height="match_parent"
                     android:fontFamily="@font/poppins_semibold"
@@ -291,7 +286,6 @@
                     android:text="@string/apps"
                     android:textColor="@color/btnTextColor"
                     android:textSize="16sp"
-                    android:id="@+id/tvApp"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintStart_toEndOf="@+id/imageView10"
                     app:layout_constraintTop_toTopOf="parent" />
@@ -300,26 +294,26 @@
             </androidx.constraintlayout.widget.ConstraintLayout>
 
             <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/btnApk"
                 android:layout_width="wrap_content"
                 android:layout_height="@dimen/_35sdp"
-                android:paddingHorizontal="@dimen/_10sdp"
                 android:layout_marginHorizontal="@dimen/_10sdp"
-                android:id="@+id/btnApk"
                 android:background="@drawable/shape_circle"
                 android:elevation="@dimen/_5sdp"
-                >
+                android:paddingHorizontal="@dimen/_10sdp">
 
                 <ImageView
                     android:id="@+id/imageView11"
                     android:layout_width="wrap_content"
                     android:layout_height="match_parent"
-                    android:src="@drawable/icon_apk"
                     android:paddingStart="@dimen/_10sdp"
+                    android:src="@drawable/icon_apk"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
 
                 <TextView
+                    android:id="@+id/tvApk"
                     android:layout_width="wrap_content"
                     android:layout_height="match_parent"
                     android:fontFamily="@font/poppins_semibold"
@@ -327,7 +321,6 @@
                     android:paddingHorizontal="@dimen/_10sdp"
                     android:text="@string/apk"
                     android:textColor="@color/btnTextColor"
-                    android:id="@+id/tvApk"
                     android:textSize="16sp"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintStart_toEndOf="@+id/imageView11"
@@ -344,8 +337,8 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/fileCountLayout"
         android:layout_width="match_parent"
-        android:visibility="gone"
         android:layout_height="@dimen/_40sdp"
+        android:visibility="gone"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/horizontalScrollView">
@@ -389,33 +382,32 @@
         android:id="@+id/containerViewPager"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:paddingBottom="@dimen/_80sdp"
         android:clipToPadding="false"
+        android:paddingBottom="@dimen/_80sdp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/horizontalScrollView" />
 
     <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/selectionLay"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent"
-        android:id="@+id/selectionLay"
-        android:paddingBottom="@dimen/_10sdp"
         android:background="@drawable/shape_round_up_20"
-        >
+        android:paddingBottom="@dimen/_10sdp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
 
         <View
+            android:id="@+id/v"
             android:layout_width="@dimen/_50sdp"
             android:layout_height="@dimen/_2sdp"
             android:layout_marginTop="@dimen/_5sdp"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
+            android:background="#B2B2B2"
             app:layout_constraintEnd_toEndOf="parent"
-            android:id="@+id/v"
-            android:background="#B2B2B2"/>
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/constraintLayout8"
@@ -426,16 +418,16 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/v">
+
             <ImageView
+                android:id="@+id/upDownImg"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:src="@drawable/arrow_up"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                android:id="@+id/upDownImg"
-                android:src="@drawable/arrow_up"
-                />
-            
+                app:layout_constraintTop_toTopOf="parent" />
+
             <TextView
                 android:id="@+id/tvTFileSelected"
                 android:layout_width="wrap_content"

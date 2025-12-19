@@ -79,4 +79,8 @@
     <string name="loadingAd">Loading Ad please wait</string>
     <string name="skip">Skip</string>
     <string name="desc_subs">Currently your are using our free version with ads and limited transfers.</string>
+    <string name="settings">Settings</string>
+    <string name="rate_us">Rate Us</string>
+    <string name="share">Share</string>
+    <string name="privacy_policy">Privacy Policy</string>
 </resources>

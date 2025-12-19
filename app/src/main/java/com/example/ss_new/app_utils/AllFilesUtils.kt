@@ -217,7 +217,7 @@ object AllFilesUtils {
                 val appName = resolveInfo.loadLabel(packageManager).toString()
 
                 val packageInfo = packageManager.getPackageInfo(packageName, 0)
-                val sourceDir = File(packageInfo.applicationInfo.sourceDir)
+                val sourceDir = File(packageInfo.applicationInfo?.sourceDir)
                 if (sourceDir.exists()) {
                     appSize = sourceDir.length()
                 }
@@ -427,7 +427,7 @@ object AllFilesUtils {
 
     fun isAppRegion(ctx: Context): Boolean {
         val tm = ctx.getSystemService(Context.TELEPHONY_SERVICE) as TelephonyManager
-        val countryCodeValue = tm.networkCountryIso.toUpperCase()
+        val countryCodeValue = tm.networkCountryIso.uppercase()
         return appRegions.contains(countryCodeValue)
     }
 

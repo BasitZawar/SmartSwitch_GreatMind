@@ -155,14 +155,14 @@ class SubscriptionActivity : AppCompatActivity() {
         if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.N) {
             binding.tvHeadlines.setText(
                 Html.fromHtml(
-                    "By containing, you agree to our\n" + " <a href='https://sites.google.com/view/privacypolicysmartswitchapp/home'>Privacy Policy</a> & <a href='https://payments.google.com/payments/apis-secure/u/0/get_legal_document?ldl=en_GB&ldo=0&ldt=buyertos'>Terms of Services</a>",
+                    "By containing, you agree to our\n" + " <a href='https://sites.google.com/view/switch-phone-data-transfer/home'>Privacy Policy</a> & <a href='https://payments.google.com/payments/apis-secure/u/0/get_legal_document?ldl=en_GB&ldo=0&ldt=buyertos'>Terms of Services</a>",
                     Html.FROM_HTML_MODE_LEGACY
                 )
             );
         } else {
             binding.tvHeadlines.setText(
                 Html.fromHtml(
-                    "By containing, you agree to our\n" + " <a href='https://sites.google.com/view/privacypolicysmartswitchapp/home'>Privacy Policy</a> & <a href='https://payments.google.com/payments/apis-secure/u/0/get_legal_document?ldl=en_GB&ldo=0&ldt=buyertos'>Terms of Services</a>"
+                    "By containing, you agree to our\n" + " <a href='https://sites.google.com/view/switch-phone-data-transfer/home'>Privacy Policy</a> & <a href='https://payments.google.com/payments/apis-secure/u/0/get_legal_document?ldl=en_GB&ldo=0&ldt=buyertos'>Terms of Services</a>"
                 )
             );
         }

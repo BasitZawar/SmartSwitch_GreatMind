@@ -1,17 +1,16 @@
 package com.example.ss_new.fragments.dashboard_frags
 
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
+import androidx.fragment.app.Fragment
 import com.example.ss_new.activites.FileToSelectActivity.Companion.getIntentFileExplorerActivity
 import com.example.ss_new.activites.Splash
 import com.example.ss_new.ads.InterstitialHelper
-import com.example.ss_new.ads.NativeAdManager
-import com.example.ss_new.databinding.FragmentFilesBinding
 import com.example.ss_new.app_utils.AllFilesUtils
+import com.example.ss_new.databinding.FragmentFilesBinding
 
 class FilesFragment : Fragment() {
 
@@ -23,11 +22,11 @@ class FilesFragment : Fragment() {
         savedInstanceState: Bundle?
     ): View {
         binding = FragmentFilesBinding.inflate(layoutInflater)
-        if (!AllFilesUtils.isSubscribed(requireActivity())) {
-            NativeAdManager(requireActivity()).loadNative(requireActivity(), binding.adView)
-        } else {
-            binding.adView.visibility = View.GONE
-        }
+        /* if (!AllFilesUtils.isSubscribed(requireActivity())) {
+             NativeAdManager(requireActivity()).loadNative(requireActivity(), binding.adView)
+         } else {
+             binding.adView.visibility = View.GONE
+         }*/
         binding.btnVideos.setOnClickListener {
             if (Splash.Companion.appHavePermissions(requireActivity())) {
                 if (count % 2 == 0) {
@@ -76,13 +75,13 @@ class FilesFragment : Fragment() {
 //                    })
 //                    count++
 //                } else {
-                    startActivity(
-                        getIntentFileExplorerActivity(
-                            requireActivity(),
-                            AllFilesUtils.audio
-                        )
+                startActivity(
+                    getIntentFileExplorerActivity(
+                        requireActivity(),
+                        AllFilesUtils.audio
                     )
-                    count++
+                )
+                count++
 //                }
 
             } else {
@@ -177,13 +176,13 @@ class FilesFragment : Fragment() {
 //                    })
 //                    count++
 //                } else {
-                    startActivity(
-                        getIntentFileExplorerActivity(
-                            requireActivity(),
-                            AllFilesUtils.download
-                        )
+                startActivity(
+                    getIntentFileExplorerActivity(
+                        requireActivity(),
+                        AllFilesUtils.download
                     )
-                    count++
+                )
+                count++
 //                }
 
             } else {
@@ -243,13 +242,13 @@ class FilesFragment : Fragment() {
 //                    })
 //                    count++
 //                } else {
-                    startActivity(
-                        getIntentFileExplorerActivity(
-                            requireActivity(),
-                            AllFilesUtils.apk
-                        )
+                startActivity(
+                    getIntentFileExplorerActivity(
+                        requireActivity(),
+                        AllFilesUtils.apk
                     )
-                    count++
+                )
+                count++
 //                }
             } else {
                 Toast.makeText(

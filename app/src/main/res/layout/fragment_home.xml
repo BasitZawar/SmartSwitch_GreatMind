@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/bg2"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     tools:context=".fragments.dashboard_frags.HomeFragment">
 
     <LinearLayout
@@ -15,6 +15,7 @@
         android:background="#80E1E1E1"
         android:gravity="center"
         android:orientation="horizontal"
+        android:visibility="gone"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
@@ -23,7 +24,6 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/constraintLayout3"
         android:layout_width="match_parent"
-        android:layout_marginTop="@dimen/_10sdp"
         android:layout_height="0dp"
         android:background="@drawable/top_banner_bg"
         app:layout_constraintEnd_toEndOf="parent"
@@ -33,7 +33,7 @@
 
         <LinearLayout
             android:id="@+id/linearLayout"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/_10sdp"
             android:orientation="horizontal"
@@ -41,10 +41,21 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent">
 
+            <ImageView
+                android:id="@+id/btnSetting"
+                android:layout_width="@dimen/_30sdp"
+                android:layout_height="@dimen/_30sdp"
+                android:layout_gravity="start"
+                android:layout_margin="@dimen/_5sdp"
+                android:padding="@dimen/_4sdp"
+                android:src="@drawable/ic_drawer"
+                app:tint="@color/white" />
+
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/poppins_semibold"
+                android:gravity="center"
                 android:text="@string/smart"
                 android:textColor="@color/white"
                 android:textSize="22sp" />
@@ -54,6 +65,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/_5sdp"
                 android:fontFamily="@font/poppins_semibold"
+                android:gravity="center"
                 android:text="@string/Switch"
                 android:textColor="@color/white"
                 android:textSize="22sp" />
@@ -66,19 +78,18 @@
             android:layout_height="@dimen/_30sdp"
             android:layout_margin="@dimen/_10sdp"
             android:src="@drawable/icon_language"
-            app:layout_constraintBottom_toBottomOf="@+id/linearLayout"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="@+id/linearLayout"
+            app:layout_constraintTop_toTopOf="parent"
             app:tint="@color/white" />
+
         <ImageView
             android:id="@+id/btnPro"
             android:layout_width="@dimen/_30sdp"
             android:layout_height="@dimen/_30sdp"
             android:layout_margin="@dimen/_5sdp"
             android:src="@drawable/iv_pro"
-            app:layout_constraintBottom_toBottomOf="@+id/linearLayout"
             app:layout_constraintEnd_toStartOf="@+id/btnLang"
-            app:layout_constraintTop_toTopOf="@+id/linearLayout" />
+            app:layout_constraintTop_toTopOf="parent" />
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
@@ -224,14 +235,14 @@
     </androidx.constraintlayout.widget.ConstraintLayout>
 
     <LinearLayout
-        android:orientation="horizontal"
-        android:gravity="center"
         android:id="@+id/btnSend"
         android:layout_width="0dp"
         android:layout_height="@dimen/_50sdp"
         android:background="@drawable/shape_round_corner_15"
         android:backgroundTint="#F59762"
         android:elevation="@dimen/_10sdp"
+        android:gravity="center"
+        android:orientation="horizontal"
         android:paddingHorizontal="@dimen/_8sdp"
         app:layout_constraintBottom_toBottomOf="@+id/constraintLayout3"
         app:layout_constraintEnd_toStartOf="@+id/btnReceive"
@@ -253,8 +264,8 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:fontFamily="@font/poppins_semibold"
-            android:text="@string/send"
             android:paddingHorizontal="@dimen/_10sdp"
+            android:text="@string/send"
             android:textColor="@color/white"
             android:textSize="15sp"
             app:layout_constraintBottom_toBottomOf="parent"
@@ -266,14 +277,14 @@
     </LinearLayout>
 
     <LinearLayout
-        android:orientation="horizontal"
-        android:gravity="center"
         android:id="@+id/btnReceive"
         android:layout_width="0dp"
         android:layout_height="@dimen/_50sdp"
         android:background="@drawable/shape_round_corner_15"
         android:backgroundTint="#29D697"
         android:elevation="@dimen/_10sdp"
+        android:gravity="center"
+        android:orientation="horizontal"
         android:paddingHorizontal="@dimen/_8sdp"
         app:layout_constraintBottom_toBottomOf="@+id/constraintLayout3"
         app:layout_constraintEnd_toEndOf="parent"
@@ -295,8 +306,8 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:fontFamily="@font/poppins_semibold"
-            android:text="@string/receive"
             android:paddingHorizontal="@dimen/_10sdp"
+            android:text="@string/receive"
             android:textColor="@color/white"
             android:textSize="15sp"
             app:layout_constraintBottom_toBottomOf="parent"
@@ -332,14 +343,14 @@
 
 
         <TextView
+            android:id="@+id/btnSeeAll"
             android:layout_width="wrap_content"
             android:layout_height="match_parent"
             android:layout_marginEnd="@dimen/_5sdp"
             android:fontFamily="@font/poppins_regular"
-            android:text="@string/seeAll"
             android:paddingHorizontal="@dimen/_5sdp"
+            android:text="@string/seeAll"
             android:textColor="#747688"
-            android:id="@+id/btnSeeAll"
             android:textSize="13sp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toStartOf="@+id/imageView4"
@@ -358,55 +369,55 @@
     </androidx.constraintlayout.widget.ConstraintLayout>
 
     <ProgressBar
+        android:id="@+id/pgBar"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:indeterminateTint="@color/color_blue"
         android:indeterminate="true"
-        android:id="@+id/pgBar"
+        android:indeterminateTint="@color/color_blue"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/constraintLayout6" />
 
     <TextView
+        android:id="@+id/tvNoPermission"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintBottom_toTopOf="@+id/goToSettings"
-        android:text="No StoragePermission Please Grant Permissions to get recent files"
-        android:layout_marginBottom="@dimen/_10sdp"
-        android:visibility="gone"
-        android:textSize="@dimen/_12sdp"
-        android:gravity="center"
         android:layout_marginHorizontal="@dimen/_25sdp"
-        android:textColor="@color/black"
+        android:layout_marginBottom="@dimen/_10sdp"
         android:fontFamily="@font/poppins_regular"
-        android:id="@+id/tvNoPermission"
-        />
+        android:gravity="center"
+        android:text="No StoragePermission Please Grant Permissions to get recent files"
+        android:textColor="@color/black"
+        android:textSize="@dimen/_12sdp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toTopOf="@+id/goToSettings"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
     <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/goToSettings"
         android:layout_width="match_parent"
         android:layout_height="@dimen/_35sdp"
+        android:layout_marginHorizontal="@dimen/_20sdp"
+        android:background="@drawable/shape_round_corner_10"
+        android:backgroundTint="@color/color_blue"
+        android:fontFamily="@font/poppins_medium"
         android:text="GoTo Settings"
-        app:layout_constraintStart_toStartOf="parent"
+        android:textColor="@color/white"
         android:visibility="gone"
-        app:layout_constraintTop_toBottomOf="@+id/constraintLayout6"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        android:id="@+id/goToSettings"
-        android:layout_marginHorizontal="@dimen/_20sdp"
-        android:fontFamily="@font/poppins_medium"
-        android:textColor="@color/white"
-        android:background="@drawable/shape_round_corner_10"
-        android:backgroundTint="@color/color_blue"/>
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/constraintLayout6" />
 
     <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recRecentFiles"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:id="@+id/recRecentFiles"
+        android:clipToPadding="false"
+        android:paddingBottom="@dimen/_20sdp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        android:paddingBottom="@dimen/_20sdp"
-        android:clipToPadding="false"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/constraintLayout6" />
 

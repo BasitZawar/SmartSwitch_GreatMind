@@ -10,7 +10,6 @@ import android.provider.Settings
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.example.ss_new.R
-import com.example.ss_new.ads.NativeAdManager
 import com.example.ss_new.app_utils.AllFilesUtils
 import com.example.ss_new.databinding.ActivityWifiOrHotBinding
 
@@ -30,7 +29,9 @@ class WifiOrHotSpotSelectionActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
 
+/*
         NativeAdManager(this).loadNative(this,binding.adView)
+*/
 
         binding.btnBack.setOnClickListener {
             onBackPressedDispatcher.onBackPressed()

@@ -16,7 +16,9 @@ import timber.log.Timber
 import java.util.*
 
 class AppOpenAdManager {
-    private val AD_UNIT_ID = if (BuildConfig.DEBUG) "ca-app-pub-3940256099942544/9257395921" else "ca-app-pub-8472119687456393/1315728939"
+    private val AD_UNIT_ID = if (BuildConfig.DEBUG) "" else ""
+
+    //    private val AD_UNIT_ID = if (BuildConfig.DEBUG) "ca-app-pub-3940256099942544/9257395921" else "ca-app-pub-8472119687456393/1315728939"
     private var loadTime: Long = 0
 
     private var appOpenAd: AppOpenAd? = null
@@ -26,10 +28,10 @@ class AppOpenAdManager {
     var isOverTimed = false
 
     /** Request an ad. */
-    fun loadAd(context: Context, listener : OnShowAdCompleteListener?) {
+    fun loadAd(context: Context, listener: OnShowAdCompleteListener?) {
         Handler(Looper.getMainLooper()).postDelayed(Runnable {
             isOverTimed = true
-        },5000)
+        }, 5000)
         if (isLoadingAd || isAdAvailable()) {
             return
         }
@@ -38,7 +40,6 @@ class AppOpenAdManager {
         val request = AdRequest.Builder().build()
         AppOpenAd.load(
             context, AD_UNIT_ID, request,
-            AppOpenAd.APP_OPEN_AD_ORIENTATION_PORTRAIT,
             object : AppOpenAd.AppOpenAdLoadCallback() {
 
                 override fun onAdLoaded(ad: AppOpenAd) {
@@ -51,9 +52,10 @@ class AppOpenAdManager {
                         listener!!.onShowAdComplete()
                     }
                 }
+
                 override fun onAdFailedToLoad(loadAdError: LoadAdError) {
                     // Called when an app open ad has failed to load.
-                    Timber.e("error loading"+ loadAdError.message)
+                    Timber.e("error loading" + loadAdError.message)
                     isLoadingAd = false;
                 }
             })
@@ -65,17 +67,17 @@ class AppOpenAdManager {
     ) {
         // If the app open ad is already showing, do not show the ad again.
         if (isShowingAd) {
-            Timber.e( "The app open ad is already showing.")
+            Timber.e("The app open ad is already showing.")
             return
         }
-        if(isOverTimed){
+        if (isOverTimed) {
             return
         }
         // If the app open ad is not available yet, invoke the callback then load the ad.
         if (!isAdAvailable()) {
-            Timber.e( "The app open ad is not ready yet.")
+            Timber.e("The app open ad is not ready yet.")
 //                onShowAdCompleteListener.onShowAdComplete()
-            loadAd(activity,object : OnShowAdCompleteListener {
+            loadAd(activity, object : OnShowAdCompleteListener {
                 override fun onShowAdComplete() {
                     showAdIfAvailable(activity)
                 }
@@ -90,33 +92,33 @@ class AppOpenAdManager {
                 override fun onAdDismissedFullScreenContent() {
                     // Called when full screen content is dismissed.
                     // Set the reference to null so isAdAvailable() returns false.
-                    Timber.e( "Ad dismissed fullscreen content.")
+                    Timber.e("Ad dismissed fullscreen content.")
                     appOpenAd = null
                     isShowingAd = false
 
 //                        onShowAdCompleteListener.onShowAdComplete()
-                    if(activity is Splash){
+                    if (activity is Splash) {
                         (activity as Splash).nextScreen()
                     }
-                    loadAd(activity,null)
+                    loadAd(activity, null)
                 }
 
                 override fun onAdFailedToShowFullScreenContent(adError: AdError) {
                     // Called when fullscreen content failed to show.
                     // Set the reference to null so isAdAvailable() returns false.
-                    Timber.e( "error showing "+adError.message)
+                    Timber.e("error showing " + adError.message)
                     appOpenAd = null
                     isShowingAd = false
-                    if(activity is Splash){
+                    if (activity is Splash) {
                         (activity as Splash).nextScreen()
                     }
 //                        onShowAdCompleteListener.onShowAdComplete()
-                    loadAd(activity,null)
+                    loadAd(activity, null)
                 }
 
                 override fun onAdShowedFullScreenContent() {
                     // Called when fullscreen content is shown.
-                    Timber.e( "Ad showed fullscreen content.")
+                    Timber.e("Ad showed fullscreen content.")
                 }
             })
         isShowingAd = true
